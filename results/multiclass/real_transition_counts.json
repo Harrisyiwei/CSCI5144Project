@@ -1,0 +1,66 @@
+[
+  {
+    "duration_days": 90,
+    "transitions": {
+      "multiclass_no_glacier": {
+        "standard->standard_ia": 1411,
+        "standard_ia->standard": 84
+      },
+      "fixed_glacier30": {
+        "standard->glacier_instant_retrieval": 1863
+      },
+      "fixed_glacier90": {},
+      "multiclass": {
+        "standard->standard_ia": 1409,
+        "standard_ia->standard": 81,
+        "standard_ia->glacier_instant_retrieval": 1033,
+        "standard->glacier_instant_retrieval": 2,
+        "glacier_instant_retrieval->standard": 3
+      }
+    }
+  },
+  {
+    "duration_days": 180,
+    "transitions": {
+      "multiclass_no_glacier": {
+        "standard->standard_ia": 1576,
+        "standard_ia->standard": 251
+      },
+      "fixed_glacier30": {
+        "standard->glacier_instant_retrieval": 1863
+      },
+      "fixed_glacier90": {
+        "standard->glacier_instant_retrieval": 1863
+      },
+      "multiclass": {
+        "standard->standard_ia": 1573,
+        "standard_ia->standard": 131,
+        "standard_ia->glacier_instant_retrieval": 1149,
+        "standard->glacier_instant_retrieval": 3,
+        "glacier_instant_retrieval->standard": 120
+      }
+    }
+  },
+  {
+    "duration_days": 365,
+    "transitions": {
+      "multiclass_no_glacier": {
+        "standard->standard_ia": 1682,
+        "standard_ia->standard": 354
+      },
+      "fixed_glacier30": {
+        "standard->glacier_instant_retrieval": 1863
+      },
+      "fixed_glacier90": {
+        "standard->glacier_instant_retrieval": 1863
+      },
+      "multiclass": {
+        "standard->standard_ia": 1676,
+        "standard_ia->standard": 189,
+        "standard_ia->glacier_instant_retrieval": 1168,
+        "standard->glacier_instant_retrieval": 6,
+        "glacier_instant_retrieval->standard": 165
+      }
+    }
+  }
+]

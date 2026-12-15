@@ -1,0 +1,21 @@
+{
+  "forecast_models": [
+    "ewma",
+    "dual_ewma",
+    "burst_aware"
+  ],
+  "fast_alpha": 0.2,
+  "slow_alpha": 0.02,
+  "burst_episode_rule": "2+ accesses in first 7 days of episode; >10 days since prior read starts a new episode; slow EWMA enabled at 2 observed burst episodes",
+  "forecast_quality_metric_horizon_days": [
+    30,
+    90
+  ],
+  "tiering_cost_planning_horizon_days": 90,
+  "forecast_quality_anchors": "30-day forecast anchors 30,60,90,120,150; 90-day forecast anchors 30,60,90",
+  "models_share_all_other_policy_parameters": true,
+  "2019_2020_2021": "Exploratory real periods; preliminary inspection before final run",
+  "2022": "Additional future calendar slice; no parameter tuning against its results",
+  "CLUE_limitations": "Sizes assigned from IBM; fixed cohort and object lifetime; observed file accesses are not AWS GET bills",
+  "cost_status": "Illustrative simulation, not validated AWS invoices"
+}

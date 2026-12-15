@@ -1,0 +1,14 @@
+{
+  "windows": [
+    "2021-01-01"
+  ],
+  "size_seed": 5144,
+  "fee_multipliers": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "one_fee_varied_at_a_time": true,
+  "model": "RF trained in immediately preceding year",
+  "note": "illustrative sensitivity, not a prediction of AWS price changes"
+}

@@ -1,0 +1,33 @@
+{
+  "windows": [
+    "2019-01-01",
+    "2019-07-01",
+    "2020-01-01",
+    "2020-07-01",
+    "2021-01-01",
+    "2021-07-01",
+    "2022-01-01"
+  ],
+  "window_duration_days": 180,
+  "model_training_year_for_fixed": 2018,
+  "annual_model_training_year": "calendar year immediately preceding window",
+  "model_params": {
+    "random_state": 5144,
+    "n_estimators": 50,
+    "max_depth": 9,
+    "min_samples_leaf": 12,
+    "horizon": 90
+  },
+  "training": "Training examples and future labels entirely inside each prior calendar year.",
+  "inference": "All features are observed before the evaluated day; no future reads used.",
+  "cohort": "Prior 90-day accessed IDs, starts fresh in Standard, persists for 180d.",
+  "comparison": "All policies see identical simulated objects/sizes/accesses in each window.",
+  "machine_timings": "Wall-clock of local Python; includes overhead/runtime, but not production infrastructure or AWS bills.",
+  "ewma_vectorized_feature_seconds": "Simple vectorized past-only EWMA computational lower-bound; no simulator or features/costs.",
+  "rf_forecast_seconds": "Past-only full 12-feature construction+batch model.predict; excludes policy and cohort loading.",
+  "training_overhead": "model construction and fit, including label generation; training dataset loading reported separately.",
+  "savings_exclude_ml_overhead": "Costs in summary are policy simulation only; do not claim net AWS saving.",
+  "break_even_extra_usd_per_1000_object_months": "(EWMA bill - RF bill) divided by object-months, times 1000. This is budget before ML overhead; negative means no budget.",
+  "data_limitations": "CLUE access timestamps; IBM independently assigned sizes; fixed retention; simplified AWS-like billing; full GET assumption.",
+  "holdout_warning": "Exploratory; some years have been examined in earlier project iterations. Evaluation windows within this script are non-overlapping."
+}

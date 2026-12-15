@@ -1,0 +1,57 @@
+{
+  "run_mode": "initial exploration; real windows and five synthetic seeds",
+  "policy_names": [
+    "standard",
+    "lifecycle",
+    "intelligent",
+    "adaptive",
+    "multiclass_no_glacier",
+    "fixed_glacier30",
+    "fixed_glacier90",
+    "multiclass"
+  ],
+  "multi_config": {
+    "forecast_days": 90,
+    "ewma_alpha": 0.2,
+    "min_idle_ia": 7,
+    "min_idle_glacier": 30,
+    "min_ia_residence_before_glacier": 30,
+    "min_gap_between_moves": 7,
+    "minimum_predicted_savings": 0.1,
+    "allow_glacier": true,
+    "controller_cost_per_object_month": 0.0
+  },
+  "multi_prices": {
+    "base": {
+      "standard": 0.023,
+      "ia": 0.0125,
+      "aia": 0.004,
+      "it_frequent": 0.023,
+      "it_infrequent": 0.0125,
+      "it_archive_instant": 0.004,
+      "get_standard": 4.0000000000000003e-07,
+      "get_ia": 1e-06,
+      "put": 5e-06,
+      "transition": 1e-05,
+      "retrieve": 0.01,
+      "monitor": 2.5e-06,
+      "controller": 0,
+      "migration_multiplier": 1
+    },
+    "glacier_storage": 0.004,
+    "glacier_get": 1e-05,
+    "glacier_retrieval": 0.03,
+    "glacier_transition": 2e-05
+  },
+  "evaluation_cohort": "IDs observed in 90 days before Jan 1 2019",
+  "evaluation_windows_days": [
+    90,
+    180,
+    365
+  ],
+  "object_lifetimes": "assumed persistent throughout simulated window",
+  "sizes": "modeled from small IBM sample, assigned to CLUE IDs",
+  "future_reads_used_in_decision": false,
+  "controller_overhead": "default 0, sensitivity required",
+  "caveat": "Illustrative model; no AWS bill, no production rule/tag orchestration charge"
+}
