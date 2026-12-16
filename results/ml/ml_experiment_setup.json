@@ -1,0 +1,118 @@
+{
+  "forest": {
+    "random_state": 5144,
+    "n_estimators": 50,
+    "max_depth": 9,
+    "min_samples_leaf": 12,
+    "horizon": 90
+  },
+  "feature_names": [
+    "fast_ewma",
+    "slow_ewma",
+    "reads_last_7",
+    "reads_last_30",
+    "reads_last_60",
+    "reads_last_90",
+    "reads_prior_30",
+    "reads_last_7_prior",
+    "days_since_access_capped_90",
+    "active_days_last_30",
+    "historical_reads_per_day",
+    "observation_days"
+  ],
+  "prediction_target": "expected accesses per day in the following 90 days",
+  "forest_training_target_horizon_days": 90,
+  "training_labels": "future reads from historical TRAINING period only",
+  "inference": "one feature vector per object and day, formed before the current day is observed",
+  "synthetic_policy_test_seeds": [
+    701,
+    709,
+    719,
+    727,
+    733
+  ],
+  "real_model_training": "2018-01-01 through 2018-12-31; 365d cohort replay with prior 90d selection",
+  "real_development": "2019-01-01 to 2019-06-29 (180d)",
+  "real_later_evaluation": [
+    "2020-01-01",
+    "2021-01-01",
+    "2022-01-01"
+  ],
+  "not_pristine_unseen": "2019-2022 periods were previously viewed in earlier EWMA studies",
+  "cost_model": "Previously documented illustrative AWS-like simulation; no cost of training, feature tracking, logging, or ML inference included",
+  "CLUE_sizes": "IBM-assigned; not linked measured sizes",
+  "CLUE_lifetime": "All selected objects reinitialized in Standard and held for the evaluation duration",
+  "model_hyperparameters": "Fixed before evaluation; no tuning on evaluation windows",
+  "synthetic_forest_training": {
+    "train_rows": 43200,
+    "training_seed_count": 4,
+    "training_scenarios": [
+      "hot",
+      "cold",
+      "bursty",
+      "cooling",
+      "mixed"
+    ],
+    "training_seeds": [
+      201,
+      202,
+      203,
+      204
+    ],
+    "mean_daily_reads_target": 0.17801286008230452
+  },
+  "synthetic_feature_importance": {
+    "fast_ewma": 0.001973,
+    "slow_ewma": 0.98061,
+    "reads_last_7": 0.000188,
+    "reads_last_30": 0.000316,
+    "reads_last_60": 0.011481,
+    "reads_last_90": 0.000274,
+    "reads_prior_30": 0.000228,
+    "reads_last_7_prior": 0.000128,
+    "days_since_access_capped_90": 0.00069,
+    "active_days_last_30": 0.000257,
+    "historical_reads_per_day": 0.003513,
+    "observation_days": 0.000342
+  },
+  "real_forest_training": {
+    "train_rows": 13583,
+    "training_anchors": [
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180,
+      195,
+      210,
+      225,
+      240,
+      255,
+      270
+    ],
+    "train_mean_daily_reads": 0.004681505476617013,
+    "train_nonzero_future_pct": 23.919605389089302,
+    "objects": 799,
+    "observed_accesses": 1275
+  },
+  "real_feature_importance": {
+    "fast_ewma": 0.007297,
+    "slow_ewma": 0.021385,
+    "reads_last_7": 0.000111,
+    "reads_last_30": 0.001546,
+    "reads_last_60": 0.003062,
+    "reads_last_90": 0.007728,
+    "reads_prior_30": 0.007268,
+    "reads_last_7_prior": 0.000585,
+    "days_since_access_capped_90": 0.023227,
+    "active_days_last_30": 0.001088,
+    "historical_reads_per_day": 0.817031,
+    "observation_days": 0.109671
+  }
+}

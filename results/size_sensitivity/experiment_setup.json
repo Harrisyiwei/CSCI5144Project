@@ -1,0 +1,24 @@
+{
+  "size_seeds": [
+    17,
+    29,
+    43,
+    71,
+    5144
+  ],
+  "windows": [
+    "2019-01-01",
+    "2019-07-01",
+    "2020-01-01",
+    "2020-07-01",
+    "2021-01-01",
+    "2021-07-01",
+    "2022-01-01"
+  ],
+  "model_trains": "preceding calendar year",
+  "forecasts": "held constant for all size seeds within each access window",
+  "size_assignment": "independent draws of IBM sample sizes for each fixed object ID",
+  "leakage": "no observed future accesses in predictions or policy selection",
+  "billing": "illustrative; controller and infrastructure fees excluded",
+  "cross_window_aggregation": "sum of separate cohort simulations, not an AWS invoice or statistical independence claim"
+}
